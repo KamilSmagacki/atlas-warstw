@@ -30,10 +30,10 @@ Rysunek jest szkieletem wyszukiwania **liniowego**. GitHub pokazuje go jako diag
 flowchart TD
     A[Start] --> B["Ustaw i = 0 oraz kroki = 0"]
     B --> C{Czy koniec listy}
-    C -->|tak| D["Uzupełnij — co zwrócić, gdy liczby nie ma"]
+    C -->|tak| D["zwróć null"]
     C -->|nie| E{"Czy element i równy szukanemu"}
     E -->|tak| F["Zwróć pozycję i"]
-    E -->|nie| G["Uzupełnij — co zrobić z i oraz z krokami"]
+    E -->|nie| G["i++ i krok zwiększ o jeden"]
     G --> C
 ```
 
@@ -41,10 +41,10 @@ flowchart TD
 
 Zastąp ten akapit własnym tekstem.
 
-- Wyszukiwanie liniowe idzie tak: …
-- Pola „uzupełnij” powinny znaczyć: …
-- Wyszukiwanie binarne różni się tym, że: …
-- Wyszukiwanie binarne działa na posortowanej liście, bo: …
+- Wyszukiwanie liniowe idzie tak: pętla przechodzi przez wszystkie indeksy listy i sprawdza każdą pozycje po kolei aż znajdzie wynik. Jeżeli go nie znajdzie zwraca odpowiedź że szukanej liczby nie ma w podanej liście.
+- Pola „uzupełnij” powinny znaczyć: jeżeli algorytm nie znajdzie szukanej liczby to w miejscu "uzupełnij" powinno być null lub informacja że szukanej liczby nie ma w danej liście. A "uzupełnij" po każdej iteracji pętli w której dana liczba nie jest szukaną powinna zwiększyć iterator oraz liczbę kroków o jeden.
+- Wyszukiwanie binarne różni się tym, że: wymaga aby lista była posortowana oraz jest szybsza.
+- Wyszukiwanie binarne działa na posortowanej liście, bo: w każdym kroku sprawdza czy szukana liczba jest większa czy mniejsza. Dzięki temu jeżeli lista będzie posortowana odrzuci wszystkie indeksy z niewłaściwej strony.
 
 Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana liczba jest mniejsza od środkowego elementu, zostaje lewa część. Gdy jest większa — prawa. Za każdym razem odrzucasz około połowy tego, co jeszcze zostało. Na nieposortowanej liście ten wniosek o lewej i prawej części byłby fałszywy.
 
