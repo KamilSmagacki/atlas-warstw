@@ -26,6 +26,7 @@
           <button type="button" class="secondary" id="sprawdz">Sprawdź przykłady</button>
         </div>
         <p id="pojedynczy" aria-live="polite"></p>
+        <p id="parzystosc" aria-live="polite"></p>
       </form>
 
       <h2>Klucz przykładów</h2>
@@ -192,8 +193,10 @@
     document.getElementById("formularz").addEventListener("submit", function (zdarzenie) {
       zdarzenie.preventDefault();
       var miejsce = document.getElementById("pojedynczy");
+      var miejsceParzystosc = document.getElementById("parzystosc");
       var odczyt = czytajLiczbe(document.getElementById("liczba").value);
       miejsce.textContent = "";
+      miejsceParzystosc.textContent = "";
       if (!odczyt.ok) {
         miejsce.textContent = odczyt.komunikat;
         return;
@@ -205,7 +208,10 @@
         var opisHex = jakoTekst(hex);
         var tekstBity = opisBity.tekst;
         var tekstHex = opisHex.ok ? opisHex.tekst.toUpperCase() : opisHex.tekst;
+        var parzystosc = odczyt.liczba % 2 === 0 ? "parzysta" : "nieparzysta";
+
         miejsce.textContent = "Bity: " + tekstBity + ". Hex: " + tekstHex + ".";
+        miejsceParzystosc.textContent = "Liczba " + odczyt.liczba + " jest " + parzystosc + ".";
       } catch (blad) {
         miejsce.textContent = "Funkcja przerwała działanie: " + blad.message;
       }
