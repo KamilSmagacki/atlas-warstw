@@ -8,7 +8,7 @@ Data w postaci `RRRR-MM-DD`. W kolumnie „wynik” wpisz `OK` albo `błąd`.
 
 | Data | Ćwiczenie | Narzędzie | Czego zapytałem (prompt) | Skrót odpowiedzi | Jak sprawdziłem | Wynik |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-01-01 | 1 | (przykład — usuń ten wiersz) | Zamień liczbę 13 na zapis dwójkowy, samymi znakami 0 i 1 | 1101 | Policzyłem ręcznie: 13 = 8 + 4 + 1, czyli 1101 | OK |
+| 2026-13-12 | 1 | Gemini Neon | Stworzenie dwóch osobnych funkcji które zamieniają dowolną liczbę na zapis binarny oraz hex jako tekst | AI zaproponował wykorzystanie funkcji toString z parametrem 2 dla systemu binarnego oraz z parametrem 16 dla hex | Policzyłem ręcznie: 13 = 8 + 4 + 1, czyli 1101 oraz D | OK |
 | | | | | | | |
 
 ## Czego tu nie wpisuj
