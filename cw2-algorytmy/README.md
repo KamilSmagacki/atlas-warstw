@@ -61,10 +61,11 @@ Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana
 
 | Szukana wartość | Jest na liście? | Kroki liniowo | Kroki binarnie |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| 8 | TAK | 3 | 4 |
+| 20 | TAK | 7 | 4 |
+| -1 | NIE | 16 | 4 |
 
-Zdanie o różnicy:
+Zdanie o różnicy: Wyszukiwanie binarne jest w większości przypadków szybsze. Wyjątkiem jest gdy w dużej listy odpowiedź jest na samym jego początku.
 
 ### Poziom 2 — błąd w kodzie od AI
 
