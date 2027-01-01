@@ -67,6 +67,8 @@ Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana
 
 Zdanie o różnicy: Wyszukiwanie binarne jest w większości przypadków szybsze. Wyjątkiem jest gdy w dużej listy odpowiedź jest na samym jego początku.
 
+W funkcji szukajBinarnieOdAI w gałęzi wartosc < cel ustawiano lewy = srodek zamiast lewy = srodek + 1, przez co sprawdzony element środkowy pozostawał w przedziale poszukiwań. W połączeniu z zaokrąglaniem Math.floor powodowało to nieskończoną pętlę (przerywaną po 32 krokach) dla liczb większych od elementu środkowego przy końcu przedziału, m.in. dla ostatniego elementu listy (47) oraz liczb spoza listy (3, 100).
+
 ### Poziom 2 — błąd w kodzie od AI
 
 W `search.html` funkcja `szukajBinarnieOdAI` jest podpisana jako propozycja AI. Ma usterkę. Na części liczb wygląda dobrze, na części nie — dlatego sprawdź kilka wartości, w tym pierwszą i ostatnią liczbę listy.
